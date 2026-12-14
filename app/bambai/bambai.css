@@ -390,7 +390,7 @@ html:has(.bb)::-webkit-scrollbar-thumb { background: #33373e; border-radius: 10p
   .hero-b-meta { top: 80px; }
   .hero-b-word { font-size: 25vw; }
   .wl-field { flex-direction: column; align-items: stretch; border-radius: 22px; padding: 6px; }
-  .wl .wl-in { height: 50px; padding-left: 14px; }
+  .wl .wl-in { flex: none; height: 50px; padding-left: 14px; }
   .wl-btn { justify-content: center; height: 50px; }
   .wl-lg .wl-in { height: 54px; }
   .wl-lg .wl-btn { height: 54px; }
