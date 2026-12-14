@@ -21,7 +21,7 @@ const hasBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
 
 type Entry = { email: string; at: string };
 type Result = { added: boolean; position?: number };
-type Row = { email: string; joined: string; country: string; city: string };
+type Row = { email: string; joined: string; country: string; city: string; phone?: string };
 
 const sheetUrl = () => process.env.WAITLIST_SHEET_URL;
 const hasSheet = () => !!sheetUrl() && !!process.env.WAITLIST_SHEET_SECRET;
@@ -106,7 +106,7 @@ async function viaFile(email: string): Promise<Result> {
 }
 
 export async function POST(req: Request) {
-  let body: { email?: unknown; company?: unknown };
+  let body: { email?: unknown; company?: unknown; phone?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -120,11 +120,21 @@ export async function POST(req: Request) {
     return Response.json({ error: "That email doesn't look right. Check it and try again." }, { status: 400 });
   }
 
+  // optional second step: the number is kept only when it looks like one
+  let phone = "";
+  if (typeof body.phone === "string" && body.phone.trim()) {
+    const digits = body.phone.replace(/\D/g, "");
+    if (digits.length < 7 || digits.length > 15) {
+      return Response.json({ error: "That number doesn't look right. Check it, or leave it empty." }, { status: 400 });
+    }
+    phone = (body.phone.trim().startsWith("+") ? "+" : "") + digits;
+  }
+
   try {
     const country = req.headers.get("x-vercel-ip-country") ?? "";
     const city = decodeURIComponent(req.headers.get("x-vercel-ip-city") ?? "");
     if (hasSheet()) {
-      const row: Row = { email, joined: new Date().toISOString(), country, city };
+      const row: Row = { email, joined: new Date().toISOString(), country, city, ...(phone ? { phone } : {}) };
       try {
         return Response.json({ ok: true, ...(await viaSheet(row)) });
       } catch (e) {

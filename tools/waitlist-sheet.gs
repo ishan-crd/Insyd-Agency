@@ -8,12 +8,12 @@
  *  4. Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
  *     The web app URL it shows is WAITLIST_SHEET_URL on Vercel.
  *
- * The site sends { secret, rows: [{ email, joined, country, city }, ...] }.
- * An email already in the sheet is skipped. The answer is { ok, added, total, position }, where position is the pass
+ * The site sends { secret, rows: [{ email, joined, country, city, phone? }, ...] }.
+ * An email already in the sheet is not added again; a phone sent with it fills that row's empty Phone cell. The answer is { ok, added, total, position }, where position is the pass
  * number (row order) of the last email sent.
  */
 var SHEET_NAME = "Waitlist";
-var HEADERS = ["Pass no.", "Email", "Joined (UTC)", "Country", "City"];
+var HEADERS = ["Pass no.", "Email", "Joined (UTC)", "Country", "City", "Phone"];
 
 function setup() {
   var props = PropertiesService.getScriptProperties();
@@ -48,6 +48,9 @@ function doPost(e) {
   lock.waitLock(25000);
   try {
     var sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME) || setup();
+    if (sh.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) {
+      sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
+    }
     var count = Math.max(sh.getLastRow() - 1, 0);
     var seen = {};
     if (count > 0) {
@@ -59,11 +62,20 @@ function doPost(e) {
     for (var r = 0; r < rows.length; r++) {
       var email = String(rows[r].email || "").trim().toLowerCase();
       if (!email) continue;
-      if (seen[email]) { position = seen[email]; continue; }
+      var phone = String(rows[r].phone || "").replace(/[^0-9+]/g, "").slice(0, 16);
+      if (seen[email]) {
+        position = seen[email];
+        // a row written earlier in this same call is still in "out"; one already in the sheet gets its empty cell filled
+        if (phone && seen[email] <= count) {
+          var cell = sh.getRange(seen[email] + 1, HEADERS.length);
+          if (!String(cell.getValue())) cell.setNumberFormat("@").setValue(phone);
+        }
+        continue;
+      }
       var pass = count + out.length + 1;
       seen[email] = pass;
       position = pass;
-      out.push([String(pass), email, String(rows[r].joined || new Date().toISOString()), String(rows[r].country || ""), String(rows[r].city || "")]);
+      out.push([String(pass), email, String(rows[r].joined || new Date().toISOString()), String(rows[r].country || ""), String(rows[r].city || ""), phone]);
     }
     if (out.length) {
       sh.getRange(count + 2, 1, out.length, HEADERS.length).setNumberFormat("@").setValues(out);
