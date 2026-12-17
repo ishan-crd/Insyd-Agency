@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE, jsonLd, searchData } from "./studio";
 import { Big_Shoulders, Instrument_Serif, Inter_Tight, JetBrains_Mono, Tiro_Devanagari_Marathi } from "next/font/google";
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(searchData())} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
