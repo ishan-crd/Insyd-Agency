@@ -130,7 +130,7 @@ export default function Press() {
           <p>
             But he had always wanted to make video games. In October 2026, he opened Unreal Engine and started
             rebuilding South Mumbai from scratch: Marine Drive, the chawls, the auto-rickshaws, the street life. He
-            builds the city himself, street by street, from the real map. In about five weeks he had a playable
+            lays the city out street by street, from the real map. In about five weeks he had a playable
             version.
           </p>
           <p>
