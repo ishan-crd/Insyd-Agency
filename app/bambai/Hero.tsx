@@ -146,7 +146,7 @@ export function Hero() {
             </div>
           </div>
           <p className="hero-b-plat">
-            <span className="dot" /> In development for PC · 1.8M views · by Insyd Studios
+            <span className="dot" /> In development for PC · 4.3M views · by Insyd Studios
           </p>
         </div>
       </div>

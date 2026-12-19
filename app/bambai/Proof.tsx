@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FOUNDER, GAME, STUDIO } from "../studio";
 
 const NUMBERS = [
-  { value: GAME.views, label: "views on the Instagram reel", href: GAME.reel },
+  { value: GAME.views, label: "views in 30 days on Instagram", href: GAME.reel },
   { value: GAME.linkedinViews, label: "views on LinkedIn" },
   { value: "1", label: "developer" },
   { value: "5", label: "weeks from zero to playable" },
@@ -20,7 +20,7 @@ export function Proof() {
           Mumbai <span className="taxi">noticed.</span>
         </h2>
         <p className="blede proof-lede" data-reveal style={{ ["--d" as string]: "160ms" }}>
-          One gameplay reel, no ads. {GAME.views} people watched it, and studio owners and developers from across the
+          A few gameplay clips, no ads. {GAME.views} views in 30 days, and studio owners and developers from across the
           games industry wrote in asking how it was built.
         </p>
         <div className="proof-nums" data-reveal style={{ ["--d" as string]: "220ms" }}>
@@ -45,7 +45,7 @@ export function Proof() {
         </div>
         <div className="proof-ctas" data-reveal style={{ ["--d" as string]: "280ms" }}>
           <a className="proof-btn proof-btn-solid" href={GAME.reel} target="_blank" rel="noreferrer">
-            Watch the 1.8M reel
+            Watch the reel
           </a>
           <Link className="proof-btn" href="/press">
             Press kit

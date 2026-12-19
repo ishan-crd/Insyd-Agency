@@ -51,9 +51,9 @@ export default function About() {
             taxis, crowds and the monsoon, all at real scale in {GAME.engine}.
           </p>
           <p>
-            Its gameplay reel reached{" "}
+            Its gameplay clips reached{" "}
             <a href={GAME.reel} target="_blank" rel="noreferrer">
-              {GAME.views} views on Instagram
+              {GAME.views} views on Instagram in 30 days
             </a>{" "}
             with no ads, and studio owners and developers from across the industry reached out to ask how it was made.
           </p>

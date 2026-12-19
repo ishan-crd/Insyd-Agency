@@ -25,14 +25,14 @@ export const GAME = {
   platform: "PC (Windows)",
   engine: "Unreal Engine 5",
   status: "In development",
-  views: "1.8M",
+  views: "4.3M",
   reel: "https://www.instagram.com/reel/Df4X02LTc6X",
   linkedinViews: "25K",
 };
 
 /** The numbers that tell the story fast. */
 export const FACTS = [
-  { value: GAME.views, label: "views on the Instagram reel" },
+  { value: GAME.views, label: "views in 30 days on Instagram" },
   { value: GAME.linkedinViews, label: "views on LinkedIn" },
   { value: "1", label: "developer" },
   { value: "5", label: "weeks to the first playable" },
