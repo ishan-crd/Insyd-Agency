@@ -219,6 +219,10 @@ export default function Press() {
           {FOUNDER.name} · <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>
           <br />
           Instagram:{" "}
+          <a href="https://www.instagram.com/buildwishan" target="_blank" rel="noreferrer">
+            @buildwishan
+          </a>{" "}
+          ·{" "}
           <a href={INSTAGRAM} target="_blank" rel="noreferrer">
             @insydstudios
           </a>
