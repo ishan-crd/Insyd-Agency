@@ -1,6 +1,6 @@
 // Everything the Bambai page says, in one place.
 
-export const CONTACT_EMAIL = "hello@insyd.in";
+export const CONTACT_EMAIL = "ishan@insyd.in";
 
 export const PLACES = [
   {

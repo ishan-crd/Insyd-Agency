@@ -1,6 +1,6 @@
 // Everything the page says about the studio and its work lives here.
 
-export const CONTACT_EMAIL = "hello@insyd.in";
+export const CONTACT_EMAIL = "ishan@insyd.in";
 export const GITHUB = "https://github.com/ishan-crd";
 
 export type Media =

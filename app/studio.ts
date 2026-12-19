@@ -5,7 +5,7 @@ export const SITE = "https://www.insyd.in";
 export const STUDIO = {
   name: "Insyd Studios",
   short: "Insyd",
-  email: "hello@insyd.in",
+  email: "ishan@insyd.in",
   based: "Delhi, India",
   founded: "2026",
 };
