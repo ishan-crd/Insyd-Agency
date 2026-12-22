@@ -39,7 +39,7 @@ export default function About() {
       </section>
 
       <section className="bwrap doc-founder" id="ishan" aria-labelledby="founder-h">
-        <img src={FOUNDER.photo} alt="Ishan Gupta" width={622} height={697} />
+        <img src={FOUNDER.photo} alt="Ishan Gupta" width={1000} height={1250} />
         <div>
           <p className="doc-eyebrow">Founder</p>
           <h2 id="founder-h" className="doc-h">

@@ -89,7 +89,7 @@ export default function Press() {
       </section>
 
       <section className="bwrap doc-founder" aria-labelledby="bio-h">
-        <img src={FOUNDER.photo} alt="Ishan Gupta, founder of Insyd Studios" width={622} height={697} />
+        <img src={FOUNDER.photo} alt="Ishan Gupta, founder of Insyd Studios" width={1000} height={1250} />
         <div>
           <h2 id="bio-h" className="doc-h">
             Bio
@@ -201,7 +201,7 @@ export default function Press() {
         </h2>
         <div className="doc-assets">
           <a href={FOUNDER.photo} download>
-            <img src={FOUNDER.photo} alt="Ishan Gupta, founder of Insyd Studios" width={622} height={697} />
+            <img src={FOUNDER.photo} alt="Ishan Gupta, founder of Insyd Studios" width={1000} height={1250} />
             <span>Ishan Gupta, founder</span>
           </a>
           {LOGOS.map((l) => (

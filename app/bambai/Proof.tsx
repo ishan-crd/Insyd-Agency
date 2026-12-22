@@ -61,7 +61,7 @@ export function Founder() {
   return (
     <section className="founder" aria-labelledby="founder-strip-h">
       <div className="bwrap founder-row" data-reveal>
-        <img src={FOUNDER.photo} alt="Ishan Gupta, founder of Insyd Studios" width={622} height={697} loading="lazy" />
+        <img src={FOUNDER.photo} alt="Ishan Gupta, founder of Insyd Studios" width={1000} height={1250} loading="lazy" />
         <div>
           <p className="proof-eyebrow">Made by</p>
           <h2 id="founder-strip-h" className="founder-h">
